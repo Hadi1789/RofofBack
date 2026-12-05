@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Book;
+use App\Models\Order;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('orders-_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(\App\Models\Order::class);
-            $table->foreignIdFor(\App\Models\Book::class);
+            $table->foreignIdFor(Order::class);
+            $table->foreignIdFor(Book::class);
             $table->date('return_date')->nullable();
             $table->float('price');
             $table->timestamps();

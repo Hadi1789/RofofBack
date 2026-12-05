@@ -6,11 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Favorite extends Model
 {
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function books(){
+    public function books()
+    {
         return $this->belongsTo(Book::class);
     }
 }

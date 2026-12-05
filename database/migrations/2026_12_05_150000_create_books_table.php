@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('category');
             $table->string('author');
-            $table->string('description')->nullable();      
+            $table->string('description')->nullable();
             $table->integer('total_copies');
             $table->integer('availabel_copies');
             $table->float('price');
