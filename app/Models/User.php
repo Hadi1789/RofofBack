@@ -27,11 +27,17 @@ use Illuminate\Support\Str;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+    /**
+     * @return HasMany<Order>
+     */
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
     }
 
+    /**
+     * @return HasMany<Favorite>
+     */
     public function favorites(): HasMany
     {
         return $this->hasMany(Favorite::class);
