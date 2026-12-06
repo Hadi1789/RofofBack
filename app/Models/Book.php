@@ -22,4 +22,6 @@ class Book extends Model
     {
         return $this->hasMany(Favorite::class);
     }
+
+    protected $fillable=['title','description','category','author','total_copies','availabel_copies','price'];
 }

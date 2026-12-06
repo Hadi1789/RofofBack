@@ -4,6 +4,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\Api\BookController;
+use App\Policies\AppPolicy;
 
 Route::prefix('/V1')->group(function(){
     Route::post('/register',[RegisterController::class,'store']);
@@ -11,6 +13,7 @@ Route::prefix('/V1')->group(function(){
     Route::delete('/deleteAccount',[RegisterController::class,'destroy'])->middleware('auth:sanctum');
     Route::delete('/logout',[LoginController::class,'destroy'])->middleware('auth:sanctum');
 
+    Route::post('/books',[BookController::class,'store'])->middleware(['auth:sanctum','can:Admin']);
 
 });
 

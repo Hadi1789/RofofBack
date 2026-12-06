@@ -15,8 +15,9 @@ class AppPolicy
         //
     }
 
-    public function Admin(User $user){
-        return $user['is_Admin'];
+    public function Admin(User $user):bool{
+
+    return $user->is_librarian;
     }
 
     public function WatchingOrder(User $user, Order $order){

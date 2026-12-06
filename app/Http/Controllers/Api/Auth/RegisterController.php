@@ -12,7 +12,7 @@ class RegisterController extends Controller
 {
     public function store(SingupRequest $request){
         $user_data=$request->validated();
-
+        $user_data['is_librarian']=true;
         $user= User::create($user_data);
         $t=$user->createToken('singup_tokens');
 
