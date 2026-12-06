@@ -27,7 +27,7 @@ class SingupRequest extends FormRequest
     {
         return [
             'name'=>['required','max:40','string'],
-            'email'=>['required','email','unique'],
+            'email'=>['required','email','unique:users'],
             'phone'=>['required','size:10','starts_with:09','string','unique:users'],
             'password'=>['required','confirmed',Password::min(8)]
         ];

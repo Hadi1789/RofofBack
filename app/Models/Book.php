@@ -23,5 +23,9 @@ class Book extends Model
         return $this->hasMany(Favorite::class);
     }
 
-    protected $fillable=['title','description','category','author','total_copies','availabel_copies','price'];
+    public function category(){
+        return $this->belongsTo(Category::class);
+    }
+
+    protected $fillable=['title','description','category_id','author','total_copies','availabel_copies','price'];
 }
