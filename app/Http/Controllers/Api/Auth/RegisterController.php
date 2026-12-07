@@ -12,11 +12,11 @@ class RegisterController extends Controller
 {
     public function store(SingupRequest $request){
         $user_data=$request->validated();
-        $user_data['is_librarian']=true;
+        $user_data['is_librarian']=false;
         $user= User::create($user_data);
-        $t=$user->createToken('singup_tokens');
+        $t=$user->createToken('singup_tokens')->plainTextToken;
 
-        return response()->json([$t->plainTextToken], 200);
+        return response()->json($t, 200);
     }
 
     public function destroy(Request $request){

@@ -28,7 +28,7 @@ class SingupRequest extends FormRequest
         return [
             'name'=>['required','max:40','string'],
             'email'=>['required','email','unique:users'],
-            'phone'=>['required','size:10','starts_with:09','string','unique:users'],
+            'phone'=>['required','digits:10','starts_with:09','string','unique:users'],
             'password'=>['required','confirmed',Password::min(8)]
         ];
     }
@@ -36,8 +36,8 @@ class SingupRequest extends FormRequest
 
     public function messages():array{
         return [
-            'phone.size:10'=>'phone number must be 10 numbers',
-            'phone.starts_with:09'=>'phone number must starts with 09',
+            'phone.digits'=>'phone number must be 10 digits',
+            'phone.starts_with'=>'phone number must starts with 09',
 
 
 

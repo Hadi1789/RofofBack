@@ -12,7 +12,7 @@ class LoginController extends Controller
 {
     public function store(Request $request){
         $user_data=$request->validate([
-            'phone'=>['required','size:10','starts_with:09'],
+            'phone'=>['required','digits:10','starts_with:09'],
             'password'=>['required']
         ]);
 
