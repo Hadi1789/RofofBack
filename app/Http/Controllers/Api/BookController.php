@@ -34,5 +34,9 @@ class BookController extends Controller
             return response()->json($result, 200);
         }
 
-        
+        public function showInfo(Request $request){
+            $info=Book::with('category')->findOrFail($request->id);
+
+            return response()->json($info, 200);
+        }
 }

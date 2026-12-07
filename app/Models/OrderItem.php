@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OrderItem extends Model
 {
+    protected $table = 'orders-_items';
+
     /**
      * @return BelongsTo<Order,OrderItem>
      */
@@ -18,7 +20,7 @@ class OrderItem extends Model
     /**
      * @return BelongsTo<Book,OrderItem>
      */
-    public function book(): BelongsTo
+    public function books(): BelongsTo
     {
         return $this->belongsTo(Book::class);
     }
