@@ -23,4 +23,16 @@ class BookController extends Controller
 
         }
 
+        public function search(Request $request){
+            $book=Book::where('title', '=', $request->title)->get();
+            $category=Category::with('books')->where('name', '=', $request->name)->get();
+            $result=[
+                'books'=>$book,
+                'categories'=>$category
+                ];
+
+            return response()->json($result, 200);
+        }
+
+        
 }

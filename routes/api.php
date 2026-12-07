@@ -15,6 +15,7 @@ Route::prefix('/V1')->group(function(){
     Route::delete('/logout',[LoginController::class,'destroy'])->middleware('auth:sanctum');
 
     Route::post('/books/',[BookController::class,'store'])->middleware(['auth:sanctum','can:Admin']);
+    Route::post('/books/search',[BookController::class,'search'])->middleware(['auth:sanctum']);
     Route::get('/books/category',[CategoryController::class,'showAvailabelBookCategory'])->middleware(['auth:sanctum']);
 
 });
