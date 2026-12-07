@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class OrderItem extends Model
 {
     protected $table = 'orders-_items';
-
+    protected $guarded = [];
     /**
      * @return BelongsTo<Order,OrderItem>
      */
