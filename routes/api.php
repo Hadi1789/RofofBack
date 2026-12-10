@@ -17,9 +17,10 @@ Route::prefix('/V1')->group(function(){
 
     Route::post('/books/order',[OrderController::class,'order'])->middleware(['auth:sanctum']);
     Route::post('/books/',[BookController::class,'store'])->middleware(['auth:sanctum','can:Admin']);
-    Route::post('/books/search',[BookController::class,'search'])->middleware(['auth:sanctum']);
-    Route::get('/books/showInfo',[BookController::class,'showInfo'])->middleware(['auth:sanctum']);
+    Route::get('/books/search',[BookController::class,'search'])->middleware(['auth:sanctum']);
+    Route::get('/books/{id}',[BookController::class,'showInfo'])->middleware(['auth:sanctum']);
     Route::get('/books/category',[CategoryController::class,'showAvailabelBookCategory'])->middleware(['auth:sanctum']);
+    Route::get('/orders/',[OrderController::class,'index'])->middleware('auth:sanctum');
 
 });
 

@@ -36,4 +36,10 @@ class OrderController extends Controller
 
         return response()->json($order->load('orderItems.books'), 200);
     }
+
+    public function index(Request $request){
+        $orders=$request->user()->orders();
+
+        return response()->json($orders, 200);
+    }
 }
