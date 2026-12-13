@@ -13,6 +13,9 @@ class OrderController extends Controller
     public function order(Request $request){
         $totalPrice= 0;
 
+
+
+
         $order=Order::create([
             'user_id' => $request->user()->id,
             'order_status' => 'قيد التحضير',
@@ -38,6 +41,10 @@ class OrderController extends Controller
     }
 
     public function index(Request $request){
+        if($request->user()->can('Admin')){
+           $orders=Order::all();
+           return response()->json($orders, 200);
+        }
         $orders=$request->user()->orders();
 
         return response()->json($orders, 200);
