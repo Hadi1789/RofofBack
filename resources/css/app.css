@@ -30,6 +30,9 @@
 
   /* Navigation Colors */
   --color-navigation: #FFFFFF;
+  --color-navbar: #243447;
+  --color-navbar-hover: #354B63;
+  --color-navbar-active: #C47B55;
   --color-navigation-active: #E9E2D6;
 
   /* Component Colors */

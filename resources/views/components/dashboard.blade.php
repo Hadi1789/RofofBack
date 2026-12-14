@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="ar" dir="rtl">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,19 +22,27 @@
     </head>
 
     <body class="bg-background">
-        <div class ="static bg-navigation">
-            <nav>
-                <ul>
-                    <li><a href="">الكتب</a></li>
+        <div >
+            <nav class ="static bg-navbar text-white flex flex-row justify-between  p-4">
+                <h1 class="text-4xl">Hadi</h1>
+
+
+                <ul class="flex flex-row gap-16 ml-70">
+                    <x-navig href="/dashboard/books">الكتب</x-navig>
+                    <x-navig href="/dashboard/orders">الطلبات</x-navig>
+                    <x-navig href="/dashboard/koko">التقارير</x-navig>
                 </ul>
+
+                <button form="logoutform hover:text-navbar-hover" type="submit" class="text-4xl">تسجيل خروج</button>
             </nav>
         </div>
 
+        {{$slot}}
 
-        <form action="/logout" method="POST">
+        <form id="logoutform" action="/logout" method="POST" >
             @csrf
             @method('delete')
-            <button type="submit">logout</button>
+
         </form>
     </body>
 </html>

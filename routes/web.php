@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Auth\LoginController;
-
+use App\Http\Controllers\Web\BookController;
 
 Route::get('/login',[LoginController::class,'index'])->middleware('guest')->name('login');
 
@@ -11,6 +11,8 @@ Route::post('/login',[LoginController::class,'store']);
 Route::delete('logout',[loginController::class,'destroy']);
 
 Route::get('dashboard',function(){
-    return view('dashboard');
+    return view('dashboard',["user_name"=>request()->user()->name]);
 
 })->middleware('auth');
+
+Route::get('/dashboard/books',[BookController::class,'index'])->middleware('auth');
