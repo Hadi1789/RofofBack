@@ -16,3 +16,8 @@ Route::get('dashboard',function(){
 })->middleware('auth');
 
 Route::get('/dashboard/books',[BookController::class,'index'])->middleware('auth');
+
+Route::get('/dashboard/books/create',[BookController::class,'create'])->middleware(['auth','can:Admin']);
+
+
+Route::post('/dashboard/books',[BookController::class,'store'])->middleware(['auth','can:Admin']);

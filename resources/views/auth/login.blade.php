@@ -31,14 +31,13 @@
 
             <h3 class="mt-1 mb-3 text-gray-500">أهلا بك, هذه الصفحة مخصصة للإداريين بالمكتبة</h3>
 
-            <div>
-                <form action="/login" method="POST" class="bg-card flex flex-col justify-center items-center p-10 w-140 rounded-3xl">
+            <x-form.formcard action="/login" method="POST">
                     @csrf
                     <x-form.input name="phone" id="phone", placeholder="رقم الهاتف" inputmode="numric" required> رقم الهاتف</x-form.input>
                     <x-form.input type="password" name="password" id="password" placeholder="كلمة السر " required>كلمة السر</x-form.input>
-                    <button type="submit" class="bg-button-primary text-white text-2xl p-2 w-60 rounded-xl">تسجيل دخول</button>
-                </form>
-            </div>
+                    <x-form.button>تسجيل دخول</x-form.button>
+            </x-form.formcard>
+
 
         </main>
     </body>

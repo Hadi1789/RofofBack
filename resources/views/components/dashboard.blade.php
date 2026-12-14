@@ -33,11 +33,11 @@
                     <x-navig href="/dashboard/koko">التقارير</x-navig>
                 </ul>
 
-                <button form="logoutform hover:text-navbar-hover" type="submit" class="text-4xl">تسجيل خروج</button>
+                <button form="logoutform" type="submit" class="text-4xl  hover:text-navbar-hover">تسجيل خروج</button>
             </nav>
         </div>
+        <main>{{$slot}}</main>
 
-        {{$slot}}
 
         <form id="logoutform" action="/logout" method="POST" >
             @csrf

@@ -27,6 +27,7 @@ class BookRequest extends FormRequest
             'title'=>['required','string','max:30','unique:books'],
             'category'=>['required','string'],
             'author'=>['required','string'],
+            'image'=>['required','image'],
             'price'=>['required','numeric'],
             'description'=>['nullable','string'],
             'total_copies'=>['required','integer']
