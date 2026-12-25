@@ -21,22 +21,22 @@
         @endif
     </head>
 
-    <body class="bg-background">
+    <body class="bg-background ">
         <div >
-            <nav class ="static bg-navbar text-white flex flex-row justify-between  p-4">
-                <h1 class="text-4xl">Hadi</h1>
+            <nav class ="static bg-navbar text-white flex flex-row justify-between  p-2">
+                <img class="text-4xl h-15 mr-5 border-2 border-white-900 rounded-2xl " src="{{Vite::asset('resources/images/logo.png')}}">
 
 
                 <ul class="flex flex-row gap-16 ml-70">
-                    <x-navig href="/dashboard/books">الكتب</x-navig>
-                    <x-navig href="/dashboard/orders">الطلبات</x-navig>
+                    <x-navig href="/dashboard/books" :active="request()->is('dashboard/books','dashboard/books/*')">الكتب</x-navig>
+                    <x-navig href="/dashboard/orders" :active="request()->is('dashboard/orders','dashboard/orders/*')">الطلبات</x-navig>
                     <x-navig href="/dashboard/koko">التقارير</x-navig>
                 </ul>
 
-                <button form="logoutform" type="submit" class="text-4xl  hover:text-navbar-hover">تسجيل خروج</button>
+                <button form="logoutform" type="submit" class="text-4xl font-extrabold hover:text-accent transaction duration-400 ml-7">تسجيل خروج</button>
             </nav>
         </div>
-        <main>{{$slot}}</main>
+        <main class ="m-10 ">{{$slot}}</main>
 
 
         <form id="logoutform" action="/logout" method="POST" >

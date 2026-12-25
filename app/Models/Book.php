@@ -27,6 +27,8 @@ class Book extends Model
         return $this->belongsTo(Category::class);
     }
 
+
+
     //protected $fillable=['title','description','category_id','author','total_copies','availabel_copies','price'];
     protected $guarded=[];
 }

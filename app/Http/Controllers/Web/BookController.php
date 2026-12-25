@@ -33,4 +33,9 @@ class BookController extends Controller
         return redirect('/dashboard/books');
 
     }
+
+    public function show($id){
+
+        return view('Book');
+    }
 }

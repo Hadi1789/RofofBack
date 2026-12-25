@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Auth\LoginController;
 use App\Http\Controllers\Web\BookController;
+use App\Http\Controllers\Web\OrderController;
+
 
 Route::get('/login',[LoginController::class,'index'])->middleware('guest')->name('login');
 
@@ -21,3 +23,8 @@ Route::get('/dashboard/books/create',[BookController::class,'create'])->middlewa
 
 
 Route::post('/dashboard/books',[BookController::class,'store'])->middleware(['auth','can:Admin']);
+
+Route::get('/dashboard/books/{id}',[BookController::class,'show'])->middleware('auth');
+
+Route::get('/dashboard/orders',[OrderController::class,'index'])->middleware('auth');
+
