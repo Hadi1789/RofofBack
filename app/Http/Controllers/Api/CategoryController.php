@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\Category;
 use Illuminate\Http\Request;
@@ -18,7 +19,7 @@ class CategoryController extends Controller
         return response()->json($categories ,200);
     }
 
-    
+
     //return book contain categories
     /*
     public function showAvailabelBookCategory(){
