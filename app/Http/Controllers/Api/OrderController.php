@@ -20,7 +20,8 @@ class OrderController extends Controller
             'user_id' => $request->user()->id,
             'order_status' => 'قيد التحضير',
             'payment_status' => 'غير مدفوع',
-            'total_price' => '0'
+            'total_price' => '0',
+            'location'=>$request->location
         ]);
 
         foreach($request->orderItems as $item){

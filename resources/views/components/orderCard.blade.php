@@ -13,8 +13,7 @@
         @for($i=0;$i<3&&$i<count($order['books']);$i++)
             <img class="h-40 w-30" src={{asset('storage/'.$order['books'][$i]->image_path)}}>
         @endfor
-         <div class="w-30 h-40 bg-black"></div>
-    </div>
+   </div>
 
     <hr class="border-1 border-gray-400 w-0 h-full">
     <div class='ms-auto w-45 flex flex-col justify-center items-center'>

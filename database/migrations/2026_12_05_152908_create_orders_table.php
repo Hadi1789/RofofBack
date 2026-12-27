@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignIdFor(User::class);
             $table->string('order_status');
             $table->string('payment_status');
+            $table->string('location');
             $table->float('total_price');
             $table->timestamps();
         });

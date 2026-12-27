@@ -20,7 +20,7 @@ Route::prefix('/V1')->group(function(){
     Route::get('/books/search',[BookController::class,'search'])->middleware(['auth:sanctum']);
     Route::get('/books/{id}',[BookController::class,'showInfo'])->middleware(['auth:sanctum']);
     Route::get('/books/category',[CategoryController::class,'showAvailabelBookCategory'])->middleware(['auth:sanctum']);
-    Route::get('/orders/',[OrderController::class,'index'])->middleware('auth:sanctum');
+    Route::get('/orders/',[OrderController::class,'index'])->middleware(['auth:sanctum']);
 
 
 });
