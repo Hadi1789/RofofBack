@@ -15,8 +15,9 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class);
-            $table->string('order_status');
-            $table->string('payment_status');
+            $table->enum('order_status',['قيد التحضير','تم الإرسال','تم الاستلام'])->default('قيد التحضير');
+            $table->enum('payment_status',['غير مدفوع','مدفوع']);
+            $table->enum('payment_method',['تحويل بنكي','عند الاستلام'])->default('عند الاستلام');
             $table->string('location');
             $table->float('total_price');
             $table->timestamps();

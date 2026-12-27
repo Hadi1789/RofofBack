@@ -1,6 +1,6 @@
 @props(['book'])
 
-<div class ="bg-card rounded-2xl flex flex-row w-115  pl-4 ring-3 ring-gray-400" >
+<div class ="bg-card rounded-2xl flex flex-row w-115 h-fit pl-4 ring-3 ring-gray-400" >
     <img src="{{asset('storage/'.$book['image_path'])}}" alt="" class ="w-50 h-65 p-2 rounded-xl">
     <div class ="flex flex-col my-5 w-full">
         <h1 class ="text-foreground text-[34px] font-bold">{{$book['title']}}</h1>

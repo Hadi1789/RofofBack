@@ -21,11 +21,12 @@ class OrderController extends Controller
             'order_status' => 'قيد التحضير',
             'payment_status' => 'غير مدفوع',
             'total_price' => '0',
+            'payment_method'=>$request->payment_method,
             'location'=>$request->location
         ]);
 
         foreach($request->orderItems as $item){
-            $book=Book::where('title',$item['title'])->firstorFail();
+            $book=Book::where('id',$item['book_id'])->firstorFail();
 
             OrderItem::create([
                 'order_id' => $order->id,

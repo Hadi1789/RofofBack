@@ -15,6 +15,15 @@ class OrderController extends Controller
     }
 
     public function show($id){
-        return view('Order');
+        $order=Order::find($id);
+
+        return view('Order',['order'=>$order]);
+
+        }
+
+    public function update_status($id){
+        $order=Order::find($id);
+
     }
+
 }

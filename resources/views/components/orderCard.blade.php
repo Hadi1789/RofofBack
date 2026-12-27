@@ -18,6 +18,7 @@
     <hr class="border-1 border-gray-400 w-0 h-full">
     <div class='ms-auto w-45 flex flex-col justify-center items-center'>
         <h1>{{ $order['total_price'] }}</h1>
+        <h2>{{ $order['payment_status'] }}</h2>
         <hr class="border-1 border-gray-400 w-25 mt-10">
         <h1>{{ $order['location'] }}</h1>
     </div>

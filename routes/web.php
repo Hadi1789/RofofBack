@@ -29,3 +29,5 @@ Route::get('/dashboard/books/{id}',[BookController::class,'show'])->middleware('
 Route::get('/dashboard/orders',[OrderController::class,'index'])->middleware('auth');
 
 Route::get('/dashboard/orders/{id}',[OrderController::class,'show'])->middleware(['auth','can:Admin']);
+
+Route::patch('/dashboard/orders/{id}',[OrderController::class,'update_status'])->middleware(['auth','can:Admin']);

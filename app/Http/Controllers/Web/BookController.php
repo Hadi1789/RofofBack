@@ -36,6 +36,8 @@ class BookController extends Controller
 
     public function show($id){
 
-        return view('Book');
+        $book =Book::find($id);
+
+        return view('Book',['book'=>$book]);
     }
 }
