@@ -5,7 +5,7 @@
         <h1 class="text-foreground font-bold text-2xl pt-4 pr-6">{{$order['user']->name}}</h1>
         <h1 class="pt-5 pr-3 font-bold">{{$order['order_status']}}</h1>
         <hr class="border-1 border-gray-400 w-38 mt-10">
-        <h3 class="mt-8 mr-2"><a href="" class="bg-button-primary rounded-3xl text-l p-2 text-white hover:text-accent transaction duration-300 mb-50 font-bold">  عرض التفاصيل  > </a></h3>
+        <h3 class="mt-8 mr-2"><a href="/dashboard/orders/{{ $order['id'] }}" class="bg-button-primary rounded-3xl text-l p-2 text-white hover:text-accent transaction duration-300 mb-50 font-bold">  عرض التفاصيل  > </a></h3>
     </div>
     <hr class="border-1 border-gray-400 w-0 h-full">
     <div class="flex flex-row justify-center gap-3 w-full h-55 p-4">
@@ -18,6 +18,8 @@
     <hr class="border-1 border-gray-400 w-0 h-full">
     <div class='ms-auto w-45 flex flex-col justify-center items-center'>
         <h1>{{ $order['total_price'] }}</h1>
+        <hr class="border-1 border-gray-400 w-25 mt-10">
+        <h1>{{ $order['location'] }}</h1>
     </div>
 
 </div>

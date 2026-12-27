@@ -13,4 +13,8 @@ class OrderController extends Controller
 
         return view('Orders',['orders'=>$orders]);
     }
+
+    public function show($id){
+        return view('Order');
+    }
 }
