@@ -21,9 +21,22 @@ class OrderController extends Controller
 
         }
 
-    public function update_status($id){
+    public function update_payment_status($id){
         $order=Order::find($id);
+        $order->update(['payment_status'=>"مدفوع"]);
+        return redirect('/dashboard/orders/'.$id);
+    }
 
+    public function update_order_status($id){
+        $order=Order::find($id);
+        if($order['order_status']==="تم الإرسال"){
+            $order->update(['order_status'=>"تم الاستلام"]);
+        }
+        if($order['order_status']==="قيد التحضير"){
+            $order->update(['order_status'=>"تم الإرسال"]);
+        }
+
+        return redirect('/dashboard/orders/'.$id);
     }
 
 }

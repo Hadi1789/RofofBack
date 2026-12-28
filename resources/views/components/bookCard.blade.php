@@ -11,7 +11,7 @@
         <div class="flex flex-row justify-between mb-3">
             <x-status :available="$book['availabel_copies']"></x-status>
             <hr class="border-1 border-gray-400 w-0 h-8">
-           <h2 class="font-bold text-xl text-gray-800">{{$book['price']}}</h2>
+           <h2 class="font-bold text-xl text-gray-800 mx-auto">{{$book['price']}}</h2>
         </div>
          <a href="/dashboard/books/{{ $book['id'] }}"class="mr-auto font-bold bg-button-primary transaction duration-400 text-white py-1 px-6 rounded-3xl hover:text-accent">مشاهدة التفاصيل  ></a>
     </div>

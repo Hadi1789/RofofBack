@@ -36,7 +36,7 @@
                 <button form="logoutform" type="submit" class="text-4xl font-extrabold hover:text-accent transaction duration-400 ml-7">تسجيل خروج</button>
             </nav>
         </div>
-        <main class ="my-10 mx-4 ">{{$slot}}</main>
+        <main class ="my-5 mx-4 ">{{$slot}}</main>
 
 
         <form id="logoutform" action="/logout" method="POST" >

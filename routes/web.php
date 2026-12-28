@@ -30,4 +30,7 @@ Route::get('/dashboard/orders',[OrderController::class,'index'])->middleware('au
 
 Route::get('/dashboard/orders/{id}',[OrderController::class,'show'])->middleware(['auth','can:Admin']);
 
-Route::patch('/dashboard/orders/{id}',[OrderController::class,'update_status'])->middleware(['auth','can:Admin']);
+Route::patch('/dashboard/orders/{id}/paymentStatus',[OrderController::class,'update_payment_status'])->middleware(['auth','can:Admin']);
+
+Route::patch('/dashboard/orders/{id}/orderStatus',[OrderController::class,'update_order_status'])->middleware(['auth','can:Admin']);
+
