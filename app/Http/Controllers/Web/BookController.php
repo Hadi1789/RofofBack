@@ -40,4 +40,24 @@ class BookController extends Controller
 
         return view('Book',['book'=>$book]);
     }
+
+    public function edit_copies($id){
+        $book=Book::findOrFail($id);
+        if($book==null){
+            abort(404);
+        }
+        return view('EditBookCopies',['book'=>$book]);
+    }
+
+    public function update_copies(Request $request,$id){
+        $new_number=$request->validate([
+            "new_copies"=>"required|integer|min:1"
+        ]);
+         $book=Book::findOrFail($id);
+        if($book==null){
+            abort(404);
+        }
+        $book->update(['total_copies'=>($new_number['new_copies']+$book['total_copies']),"availabel_copies"=>($new_number['new_copies']+$book['availabel_copies'])]);
+        return redirect('/dashboard/books/'.$id);
+    }
 }

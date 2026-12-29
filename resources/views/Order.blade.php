@@ -29,7 +29,7 @@
             </x-bookInfoLine>
             <div class="flex flex-row justify-center gap-5">
                 @if($order['order_status']!=="تم الاستلام")
-                <x-form.button form="changeOrderStatus" >إرسال الطلب</x-form.button>
+                    <x-form.button form="changeOrderStatus" >{{ $order['order_status']==="قيد التحضير"?"إرسال الطلب":"تسليم الطلب" }}</x-form.button>
                 @endif
                 @if($order['payment_status']==="غير مدفوع")
                     <x-form.button class="bg-red-900 text-[20px]" form="changePaymentStatus">تغير الحالة إلى مدفوع</x-form.button>

@@ -34,3 +34,7 @@ Route::patch('/dashboard/orders/{id}/paymentStatus',[OrderController::class,'upd
 
 Route::patch('/dashboard/orders/{id}/orderStatus',[OrderController::class,'update_order_status'])->middleware(['auth','can:Admin']);
 
+Route::get('dashboard/books/{id}/editCopies',[BookController::class,'edit_copies'])->middleware(['auth','can:Admin']);
+
+
+Route::patch('/dashboard/books/{id}/updateCopies',[BookController::class,'update_copies'])->middleware(['auth','can:Admin']);

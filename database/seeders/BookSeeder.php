@@ -39,7 +39,7 @@ class BookSeeder extends Seeder
                 "title"=>"برمجة كائنية",
                 "author"=>"عبد الله حمزة",
                 "price"=>250,
-                "total_copies"=>12,
+                "total_copies"=>15,
                 "availabel_copies"=>15,
                 "description"=>"كتاب يتحدث عن أساسيات البرمجة كانية التوجه بلغة بايثون",
                 "image_path"=>Storage::disk('public')->putFile('images', new File($book2)),

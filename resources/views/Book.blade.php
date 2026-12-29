@@ -27,8 +27,9 @@
                 <x-slot:name>عدد النسخ المتوفرة : </x-slot:name>
                 <x-slot:data>{{ $book['availabel_copies'] }}</x-slot:data>
             </x-bookInfoLine>
-
-            <x-form.button class="w-full mt-2 py-3 pr-5">إضافة المزيد من النسخ +</x-form.button>
+            <div class="mt-6 bg-button-primary w-full rounded-2xl py-3  px-5">
+                <a class=" text-white text-2xl font-bold hover:text-accent transaction duration-350" href="/dashboard/books/{{$book['id']}}/editCopies">إضافة المزيد من النسخ +</a>
+            </div>
         </div>
         <div class="flex flex-col bg-card w-165 rounded-3xl h-120 ring-3 ring-gray-400 p-4 ">
             <h1 class="text-3xl font-[550] text-white bg-primary py-2 px-8 rounded-2xl mx-auto ">وصف الكتاب</h1>
