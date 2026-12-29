@@ -13,15 +13,20 @@ class OrderController extends Controller
     public function order(Request $request){
         $totalPrice= 0;
 
+
+
+
         $order=Order::create([
             'user_id' => $request->user()->id,
             'order_status' => 'قيد التحضير',
             'payment_status' => 'غير مدفوع',
-            'total_price' => '0'
+            'total_price' => '0',
+            'payment_method'=>$request->payment_method,
+            'location'=>$request->location
         ]);
 
         foreach($request->orderItems as $item){
-            $book=Book::where('title',$item['title'])->firstorFail();
+            $book=Book::where('id',$item['book_id'])->firstorFail();
 
             OrderItem::create([
                 'order_id' => $order->id,
@@ -35,5 +40,15 @@ class OrderController extends Controller
         $order->update(['total_price'=>$totalPrice]);
 
         return response()->json($order->load('orderItems.books'), 200);
+    }
+
+    public function index(Request $request){
+        if($request->user()->can('Admin')){
+           $orders=Order::all();
+           return response()->json($orders, 200);
+        }
+        $orders=$request->user()->orders();
+
+        return response()->json($orders, 200);
     }
 }

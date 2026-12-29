@@ -3,24 +3,24 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vp build",
-        "dev": "vp dev"
+        "build": "vite build",
+        "dev": "vite"
     },
     "dependencies": {
         "@tailwindcss/vite": "^4.3.5",
         "concurrently": "^10.0.3",
-        "laravel-vite-plugin": "^3.1",
-        "tailwindcss": "^4.3.5",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-        "vite-plus": "1.8.0"
+        "tailwindcss": "^4.3.5"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1",
         "@rollup/rollup-linux-x64-gnu": "4.9.5",
         "@tailwindcss/oxide-linux-x64-gnu": "^4.0.1",
+        "@voidzero-dev/vite-plus-win32-x64-msvc": "^1.10.0",
         "lightningcss-linux-x64-gnu": "^1.29.1"
     },
-    "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    "devDependencies": {
+        "laravel-vite-plugin": "^3.2.1",
+        "vite": "^8.4.2",
+        "vite-plus": "^1.10.0"
     }
 }

@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('books', function (Blueprint $table) {
             $table->id();
             $table->string('title')->unique();
+            $table->string('image_path');
             $table->foreignIdFor(Category::class);
             $table->string('author');
             $table->string('description')->nullable();

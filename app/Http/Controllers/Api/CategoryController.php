@@ -19,7 +19,7 @@ class CategoryController extends Controller
         return response()->json($categories ,200);
     }
 
-    
+
     //return book contain categories
     /*
     public function showAvailabelBookCategory(){

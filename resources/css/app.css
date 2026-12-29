@@ -5,4 +5,44 @@
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+     /* Brand Colors */
+  --color-primary: #243447;
+  --color-accent: #C47B55;
+
+  /* Background Colors */
+  --color-background: #F7F4ED;
+  --color-surface: #E9E2D6;
+  --color-card: #FFFFFF;
+
+  /* Text Colors */
+  --color-foreground: #333333;
+  --color-muted: #777777;
+  --color-placeholder: #999999;
+
+  /* Border Colors */
+  --color-border: #DDD6CA;
+
+  /* Status Colors */
+  --color-success: #38845B;
+  --color-warning: #D39A38;
+  --color-error: #C45151;
+  --color-info: #527DA5;
+
+  /* Navigation Colors */
+  --color-navigation: #FFFFFF;
+  --color-navbar: #243447;
+  --color-navbar-hover: #354B63;
+  --color-navbar-active: #C47B55;
+  --color-navigation-active: #E9E2D6;
+
+  /* Component Colors */
+  --color-input: #FFFFFF;
+  --color-input-foreground: #333333;
+  --color-button-primary: #243447;
+  --color-button-secondary: #E9E2D6;
+
+  /* Book Colors */
+  --color-book-price: #C47B55;
+  --color-book-available: #38845B;
+  --color-book-unavailable: #C45151;
 }
