@@ -19,7 +19,7 @@ class OrderController extends Controller
         $order=Order::create([
             'user_id' => $request->user()->id,
             'order_status' => 'قيد التحضير',
-            'payment_status' => 'غير مدفوع',
+            'payment_status' =>$request->payment_method==="تحويل بنكي"? 'مدفوع':'غير مدفوع',
             'total_price' => '0',
             'payment_method'=>$request->payment_method,
             'location'=>$request->location

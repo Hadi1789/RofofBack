@@ -28,9 +28,21 @@
                 <x-slot:data>{{ $order['location'] }}</x-slot:data>
             </x-bookInfoLine>
             <div class="flex flex-row justify-center gap-5">
-                @if($order['order_status']!=="تم الاستلام")
-                    <x-form.button form="changeOrderStatus" >{{ $order['order_status']==="قيد التحضير"?"إرسال الطلب":"تسليم الطلب" }}</x-form.button>
-                @endif
+                <form action="/dashboard/orders/{{ $order['id'] }}/orderStatus" method="POST" class="" id="changeOrderStatus"
+                    onsubmit="if(!confirm('هل أنت متأكد من تغيير حالة الطلب؟')) return false; this.querySelector('button').disabled = true;">
+
+                    @csrf
+                    @method('PATCH')
+                    @if($order['order_status']!=="تم الاستلام")
+                        <x-form.button form="changeOrderStatus" >{{ $order['order_status']==="قيد التحضير"?"إرسال الطلب":"تسليم الطلب" }}</x-form.button>
+                    @endif
+                    @error('copies_error')
+    <div class="alert alert-danger text-red-900 font-medium">
+        {{ $message }}
+    </div>
+@enderror
+                </form>
+
                 @if($order['payment_status']==="غير مدفوع")
                     <x-form.button class="bg-red-900 text-[20px]" form="changePaymentStatus">تغير الحالة إلى مدفوع</x-form.button>
                 @endif
@@ -44,10 +56,16 @@
                     <x-bookCard class="h-fit" :book="$book" ></x-bookCard>
                 @endforeach
             </div>
+
         </div>
     </section>
 
-    <form action="/dashboard/orders/{{ $order['id'] }}/paymentStatus" method="POST" class="hidden" id="changePaymentStatus">@csrf @method('PATCH')</form>
-    <form action="/dashboard/orders/{{ $order['id'] }}/orderStatus" method="POST" class="hidden" id="changeOrderStatus">@csrf @method('PATCH')</form>
+    <form action="/dashboard/orders/{{ $order['id'] }}/paymentStatus" method="POST" class="hidden" id="changePaymentStatus"
+        onsubmit="if(!confirm('هل أنت متأكد من تغيير حالة الطلب؟')) return false; this.querySelector('button').disabled = true;">
+        @csrf
+        @method('PATCH')
+    </form>
+
+
 
 </x-dashboard>

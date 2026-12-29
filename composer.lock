@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cc16450eebe7ef0c4eb224f736d5d9c1",
+    "content-hash": "d803f1d2b0ff17fa1e49b0e752ec56e2",
     "packages": [
         {
             "name": "blade-ui-kit/blade-icons",

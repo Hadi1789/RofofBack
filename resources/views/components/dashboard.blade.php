@@ -28,12 +28,12 @@
 
 
                 <ul class="flex flex-row gap-16 ml-70">
-                    <x-navig href="/dashboard/books" :active="request()->is('dashboard/books','dashboard/books/*')">الكتب</x-navig>
+                    <x-navig href="/dashboard/books" :active="request()->is('dashboard/books','dashboard/books/*')">الكتب </x-navig>
                     <x-navig href="/dashboard/orders" :active="request()->is('dashboard/orders','dashboard/orders/*')">الطلبات</x-navig>
                     <x-navig href="/dashboard/koko">التقارير</x-navig>
                 </ul>
 
-                <button form="logoutform" type="submit" class="text-4xl font-extrabold hover:text-accent transaction duration-400 ml-7">تسجيل خروج</button>
+                <button form="logoutform" type="submit" class="text-4xl font-extrabold hover:text-accent transaction duration-400 ml-7">تسجيل خروج <x-lucide-log-out class="size-10 inline" /></button>
             </nav>
         </div>
         <main class ="my-5 mx-4 ">{{$slot}}</main>

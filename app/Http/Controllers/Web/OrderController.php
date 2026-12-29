@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
 use App\Models\Order;
+use App\Models\Book;
 
 class OrderController extends Controller
 {
@@ -37,7 +39,17 @@ class OrderController extends Controller
         }
 
         if($order['order_status']==="قيد التحضير"){
+            foreach($order->books as $book){
+                if($book['availabel_copies']===0){
+                    throw ValidationException::withMessages([
+                'copies_error' => 'أحد الكتب الخاصة بالطلبية غير متوفرة الان',
+            ]);
+                }
+            }
             $order->update(['order_status'=>"تم الإرسال"]);
+            foreach($order->books as $book){
+                $book->update(['availabel_copies'=>$book['availabel_copies']-1,]);
+            }
         }
 
         return redirect('/dashboard/orders/'.$id);

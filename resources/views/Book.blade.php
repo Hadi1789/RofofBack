@@ -28,17 +28,17 @@
                 <x-slot:data>{{ $book['availabel_copies'] }}</x-slot:data>
             </x-bookInfoLine>
             <div class="mt-6 bg-button-primary w-full rounded-2xl py-3  px-5">
-                <a class=" text-white text-2xl font-bold hover:text-accent transaction duration-350" href="/dashboard/books/{{$book['id']}}/editCopies">إضافة المزيد من النسخ +</a>
+                <a class=" text-white text-2xl font-bold hover:text-accent transaction duration-350" href="/dashboard/books/{{$book['id']}}/editCopies">إضافة المزيد من النسخ <x-lucide-plus class="size-8 stroke-[4] inline" /></a>
             </div>
         </div>
         <div class="flex flex-col bg-card w-165 rounded-3xl h-120 ring-3 ring-gray-400 p-4 ">
             <h1 class="text-3xl font-[550] text-white bg-primary py-2 px-8 rounded-2xl mx-auto ">وصف الكتاب</h1>
-            <p class="min-h-75 h-fit text-[18px] border border-0.5 border-gray-500 rounded-xl p-3 mt-4 bg-gray-300/50">{{$book['description']}}</p>
-            <div class="flex flex row justify-center mt-5 gap-10">
-                <x-form.button class="bg-red-900 text-3xl">حذف</x-form.button>
-                <x-form.button>تعديل</x-form.button>
+            <p class="min-h-90 h-fit text-[18px] border border-0.5 border-gray-500 rounded-xl p-3 mt-4 bg-gray-300/50 text-center">{{$book['description']}}</p>
+            <!--<div class="flex flex row justify-center mt-5 gap-10">
+                <x-form.button class="bg-red-900 text-3xl"><x-lucide-trash-2 class="size-10 inline" /> حذف </x-form.button>
+                <x-form.button><x-lucide-edit class="size-10 inline" /> تعديل </x-form.button>
 
-            </div>
+            </div>-->
         </div>
     </section>
 
