@@ -47,7 +47,7 @@ class OrderController extends Controller
            $orders=Order::all();
            return response()->json($orders, 200);
         }
-        $orders=$request->user()->orders();
+        $orders=$request->user()->orders;
 
         return response()->json($orders, 200);
     }
