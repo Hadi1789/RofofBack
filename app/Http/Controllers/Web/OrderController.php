@@ -36,6 +36,9 @@ class OrderController extends Controller
             if($order['payment_status']==="مدفوع"){
                 $order->update(['order_status'=>"تم الاستلام"]);
             }
+            throw ValidationException::withMessages([
+                'payment_error' => 'يجب أن يتم يكون الطلب مدفوعا قبل استلامه',
+            ]);
         }
 
         if($order['order_status']==="قيد التحضير"){

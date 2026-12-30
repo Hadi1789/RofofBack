@@ -1,6 +1,6 @@
 <x-dashboard>
 
-    <section class="flex flex-row justify-center gap-15">
+    <section class="flex flex-row justify-center gap-15 mt-5">
         <div class="bg-card w-fit rounded-3xl h-120 w-80 ring-3 ring-gray-400">
             <img src="{{asset('storage/'.$book['image_path'])}}" alt="" class="h-110 w-90 mt-5">
         </div>

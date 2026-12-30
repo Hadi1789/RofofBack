@@ -10,9 +10,15 @@ use App\Http\Requests\BookRequest;
 
 class BookController extends Controller
 {
-    public function index(){
-        $books=Book::with('Category')->get();
-        return view('Books',["books"=>$books]);
+    public function index(Request $request){
+    $books=Book::query()->when($request->query('title'),function($query,$title){
+        $query->where('title', 'like', "%{$title}%");
+    })->when($request->query('category'),function($query,$category_id){
+        $query->where('category_id', $category_id);
+    })->with('category')->get();
+
+    $categories=Category::all();
+        return view('Books',["books"=>$books,"categories"=>$categories]);
     }
 
     public function create(){
