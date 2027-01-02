@@ -59,4 +59,14 @@ class OrderController extends Controller
         return redirect('/dashboard/orders/'.$id);
     }
 
+    public function reportOrderTime(Request $request){
+        
+        $orders=Order::with('user')->whereBetween('created_at',[
+            $request->start_date. ' 00:00:00',
+            $request->end_date. ' 23:59:59'
+        ])->get();
+        
+        return view('OrdersReport',['orders'=>$orders]);
+    }
+
 }

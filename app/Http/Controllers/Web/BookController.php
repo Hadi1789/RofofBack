@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Book;
 use App\Models\Category;
 use App\Http\Requests\BookRequest;
+use App\Models\OrderItem;
 
 class BookController extends Controller
 {
@@ -65,5 +66,14 @@ class BookController extends Controller
         }
         $book->update(['total_copies'=>($new_number['new_copies']+$book['total_copies']),"availabel_copies"=>($new_number['new_copies']+$book['availabel_copies'])]);
         return redirect('/dashboard/books/'.$id);
+    }
+
+    //التقرير لعدد الكتب المستعارة 
+    public function reportNumBook(){
+        $borrowedBookNum=OrderItem::WhereHas('order',function($query){
+            $query->whereIn('order_status',['تم الإرسال','تم الاستلام']);
+        })->count();
+
+        return view('BooksReport',['borrowedBookNum'=>$borrowedBookNum]);
     }
 }
