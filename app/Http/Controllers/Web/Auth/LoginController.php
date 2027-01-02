@@ -31,8 +31,9 @@ class LoginController extends Controller
         $user=User::where('phone','=',$user_data['phone'],)->first();
 
         if(!$user['is_librarian']){
+            Auth::logout();
             throw ValidationException::withMessages([
-                'phone'=>'this website is '
+                'phone'=>'this website is for librarian'
             ]);
         }
 

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('email')->nullable()->unique();
             $table->string('password');
             $table->boolean('is_librarian')->default(false);
+            $table->decimal('wallet')->default(0);
 
             $table->rememberToken();
             $table->timestamps();

@@ -16,13 +16,13 @@ Route::prefix('/V1')->group(function(){
     Route::delete('/logout',[LoginController::class,'destroy'])->middleware('auth:sanctum');
 
     Route::post('/books/order',[OrderController::class,'order'])->middleware(['auth:sanctum']);
-    Route::post('/books/',[BookController::class,'store'])->middleware(['auth:sanctum','can:Admin']);
-    Route::get('/books/search',[BookController::class,'search'])->middleware(['auth:sanctum']);
-    Route::get('/books/{id}',[BookController::class,'showInfo'])->middleware(['auth:sanctum']);
-    Route::get('/books/category',[CategoryController::class,'showAvailabelBookCategory'])->middleware(['auth:sanctum']);
+    Route::post('/books',[BookController::class,'store'])->middleware(['auth:sanctum','can:Admin']);
+    Route::get('/books/search',[BookController::class,'search']);
+    Route::get('/books/category',[CategoryController::class,'showAvailabelBookCategory']);
+    Route::get('/books/{id}',[BookController::class,'showInfo']);
     Route::get('/orders/',[OrderController::class,'index'])->middleware(['auth:sanctum']);
 
-
+    Route::middleware(['auth:sanctum'])->get('/user',function(Request $request){return $request->user();});
 });
 
 

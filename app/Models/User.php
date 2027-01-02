@@ -29,6 +29,7 @@ use Laravel\Sanctum\HasApiTokens;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+    protected $fillable = ['name','phone','email','password','is_librarian','wallet'];
     /**
      * @return HasMany<Order>
      */

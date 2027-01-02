@@ -18,7 +18,7 @@ class Favorite extends Model
     /**
      * @return BelongsTo<Book,Favorite>
      */
-    public function books(): BelongsTo
+    public function book(): BelongsTo
     {
         return $this->belongsTo(Book::class);
     }

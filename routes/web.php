@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Auth\LoginController;
 use App\Http\Controllers\Web\BookController;
 use App\Http\Controllers\Web\OrderController;
-
+use App\Http\Controllers\Web\UserController;
 
 Route::get('/login',[LoginController::class,'index'])->middleware('guest')->name('login');
 
@@ -38,3 +38,6 @@ Route::get('dashboard/books/{id}/editCopies',[BookController::class,'edit_copies
 
 
 Route::patch('/dashboard/books/{id}/updateCopies',[BookController::class,'update_copies'])->middleware(['auth','can:Admin']);
+
+Route::get('dashboard/users',[UserController::class,'index'])->middleware(['auth','can:Admin']);
+Route::post('dashboard/users/{id}/chargeWallet',[UserController::class,'chargeWallet'])->middleware(['auth','can:Admin']);

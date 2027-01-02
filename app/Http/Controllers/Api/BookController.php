@@ -24,17 +24,24 @@ class BookController extends Controller
         }
 
         public function search(Request $request){
-            $book=Book::where('title', '=', $request->query("title"))->get();
-            $category=Category::with('books')->where('name', '=', $request->query("name"))->get();
+            
+            $books=Book::query()->when($request->query('title'),function($query,$title){
+                $query->where('title', 'like', "%{$title}%");
+            })->when($request->query('category'),function($query,$category_id){
+                $query->where('category_id', $category_id);
+            })->with('category')->get();
+
+            $categories=Category::all();
+
             $result=[
-                'books'=>$book,
-                'categories'=>$category
+                'books'=>$books,
+                'categories'=>$categories
                 ];
 
             return response()->json($result, 200);
         }
 
-        public function showInfo(Request $request,$id){
+        public function showInfo($id){
             $info=Book::with('category')->findOrFail($id);
 
             return response()->json($info, 200);
