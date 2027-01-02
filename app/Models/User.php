@@ -29,7 +29,8 @@ use Laravel\Sanctum\HasApiTokens;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    protected $fillable = ['name','phone','email','password','is_librarian','wallet'];
+    protected $guarded=[];
+
     /**
      * @return HasMany<Order>
      */
@@ -57,12 +58,10 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
 
-    protected $guarded=[];
 
     /**
      * Get the user's initials

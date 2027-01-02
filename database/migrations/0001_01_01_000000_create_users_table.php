@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('name');
 
             $table->string('phone', 10)->unique();
-            $table->string('email')->nullable()->unique();
             $table->string('password');
             $table->boolean('is_librarian')->default(false);
             $table->decimal('wallet')->default(0);

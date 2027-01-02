@@ -17,7 +17,7 @@ class LoginController extends Controller
         ]);
 
         if(!Auth::attempt($user_data)){
-            return response()->json("user not found");
+            return response()->json("رقم الهاتف أو كلمة المرور خطأ",401);
         }
 
         $user=$request->user();

@@ -18,16 +18,16 @@ class UserSeeder extends Seeder
             [
                 "name"=>"admin",
                 "password"=>Hash::make("adminadmin"),
-                "email"=>"admin@gmail.com",
                 "phone"=>"0999999999",
-                "is_librarian"=>true
+                "is_librarian"=>true,
+                "wallet"=>0
             ],
             [
                 "name"=>"Hadi",
                 "password"=>Hash::make("11781178"),
-                "email"=>"hadialhalabi17@gmail.com",
                 "phone"=>"0999355986",
-                "is_librarian"=>false
+                "is_librarian"=>false,
+                "wallet"=>500
             ],
 
 

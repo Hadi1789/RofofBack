@@ -22,7 +22,7 @@ Route::prefix('/V1')->group(function(){
     Route::get('/books/{id}',[BookController::class,'showInfo']);
     Route::get('/orders/',[OrderController::class,'index'])->middleware(['auth:sanctum']);
 
-    Route::middleware(['auth:sanctum'])->get('/user',function(Request $request){return $request->user();});
+    Route::get('/user',function(Request $request){return $request->user();})->middleware(['auth:sanctum']);
 });
 
 
